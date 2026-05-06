@@ -3,15 +3,15 @@ using HealthNet.DTOs.PatientDto;
 using HealthNet.DTOs.Pages;
 using HealthNetDb.Data;
 using HealthNetDb.Entities;
+using HealthNetDb.Enums;
 using Microsoft.EntityFrameworkCore;
 using HealthNet.Repository.PatientRepository;
-
 
 namespace HealthNet.Repository.PatientRepository;
 
 public class PatientManagementRepository : IPatientManagementRepository
 {
-     private readonly HealthNetContext _context;
+    private readonly HealthNetContext _context;
 
     public PatientManagementRepository(HealthNetContext context)
     {
@@ -47,8 +47,14 @@ public class PatientManagementRepository : IPatientManagementRepository
             TotalRecords = totalRecords,
             PageNumber = searchDto.PageNumber,
             PageSize = searchDto.PageSize,
-            Items = patients
+            Items = patients,
         };
     }
 
+    public async Task<Patient> AddAsync(Patient patient)
+    {
+        _context.Patients.Add(patient);
+        await _context.SaveChangesAsync();
+        return patient;
+    }
 }
